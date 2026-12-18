@@ -130,8 +130,8 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 .tog.l{top:auto;bottom:64px}@media(max-width:900px){.tog.l{top:136px;bottom:auto}}
 </style>
 <div class="lcol" id="lcol">
-<aside class="panel acc" id="preg" aria-label="Regions">
-<button class="ph acc-h" aria-expanded="true"><span><i></i>REGIONS</span><span class="chev">▾</span></button>
+<aside class="panel acc" id="preg" aria-label="Continents">
+<button class="ph acc-h" aria-expanded="true"><span><i></i>CONTINENTS</span><span class="chev">▾</span></button>
 <div class="pb" id="regions"></div>
 </aside>
 <aside class="panel acc" id="pl" aria-label="Legend">
@@ -308,13 +308,13 @@ function panel(){
   if(g){g.selectAll('.c').classed('sel',d=>sel.has(d.id)).classed('dim',d=>sel.size>0&&!sel.has(d.id));fx();aim()}
 }
 let multi=false,selLabel=null;
-const REG=['North America','Central America & Caribbean','South America','Europe','Middle East','Africa','Central Asia','South Asia','East Asia','Southeast Asia','Oceania'];
+const REG=['North America','South America','Europe','Africa','Asia','Oceania'];
 function pickRegion(r,add){const ids=Object.keys(D).filter(k=>D[k].r===r);
   if(add||multi){const all=ids.every(i=>sel.has(i));ids.forEach(i=>all?sel.delete(i):sel.add(i));selLabel=null}
   else if(selLabel===r){sel.clear();selLabel=null}
   else{sel.clear();ids.forEach(i=>sel.add(i));selLabel=r}
   panel();openP('r')}
-function regionsUI(){$('regions').innerHTML=REG.map(r=>`<button class="rg" data-r="${esc(r)}" aria-pressed="${selLabel===r}">${esc(r==='Central America & Caribbean'?'Central America':r)}<span>${Object.values(D).filter(v=>v.r===r).length}</span></button>`).join('')}
+function regionsUI(){$('regions').innerHTML=REG.map(r=>`<button class="rg" data-r="${esc(r)}" aria-pressed="${selLabel===r}">${esc(r)}<span>${Object.values(D).filter(v=>v.r===r).length}</span></button>`).join('')}
 $('regions').addEventListener('click',e=>{const b=e.target.closest('.rg');if(b)pickRegion(b.dataset.r,e.shiftKey||e.metaKey||e.ctrlKey)});
 function pick(id,add){if(!D[id])return;selLabel=null;if(add||multi){sel.has(id)?sel.delete(id):sel.add(id)}else if(sel.size===1&&sel.has(id)){sel.clear()}else{sel.clear();sel.add(id)}panel();openP('r')}
 function toggle(id){if(!D[id])return;if(selLabel){sel.clear();selLabel=null;panel();return}sel.has(id)?sel.delete(id):sel.add(id);panel()}
@@ -329,7 +329,7 @@ function openP(s){$('p'+s).classList.remove('closed');$('t'+s).classList.remove(
 function closeP(s){$('p'+s).classList.add('closed');$('t'+s).classList.add('show')}
 $('cr').onclick=()=>closeP('r');$('tr').onclick=()=>openP('r');
 document.querySelectorAll('.acc-h').forEach(b=>b.onclick=()=>{const p=b.parentElement,shut=p.classList.toggle('shut');b.setAttribute('aria-expanded',!shut)});
-if(innerWidth>=900&&innerHeight<940){const p=$('pl');p.classList.add('shut');p.querySelector('.acc-h').setAttribute('aria-expanded',false)}
+if(innerWidth>=900&&innerHeight<700){const p=$('pl');p.classList.add('shut');p.querySelector('.acc-h').setAttribute('aria-expanded',false)}
 if(innerWidth<900){closeP('r');document.querySelectorAll('.acc').forEach(p=>{p.classList.add('shut');p.querySelector('.acc-h').setAttribute('aria-expanded',false)})}
 
 $('legend').innerHTML=Object.entries(COL).map(([k,c])=>`<div class="lg"><span class="sw" style="background:${c}"></span>${esc(k)}<span class="k" data-k="${esc(k)}"></span></div>`).join('')+`<div class="lg">${TRI}<span>Estimate</span></div>`;

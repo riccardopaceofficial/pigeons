@@ -17,13 +17,14 @@
 <meta property="og:title" content="No Country for Pigeons">
 <meta property="og:description" content="Which messaging app runs each country? An interactive globe of WhatsApp, WeChat, LINE, Telegram, Viber and more across 177 territories.">
 <meta property="og:image" content="https://pigeons.riccardolabs.com/og.jpg">
-<meta property="og:image:width" content="800">
-<meta property="og:image:height" content="420">
-<meta property="og:image:alt" content="Dark 3D globe coloured by the most used messaging app in each country, under the title No Country for Pigeons">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark 3D globe highlighting Russia, China, Japan and Vietnam with their national messaging apps, next to the global ranking led by WhatsApp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="No Country for Pigeons">
 <meta name="twitter:description" content="Which messaging app runs each country? An interactive globe of 177 territories.">
 <meta name="twitter:image" content="https://pigeons.riccardolabs.com/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the most used messaging app in the world?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp, with about 3 billion monthly users. It is the leading messaging app in around 120 of the 177 territories on this map. WeChat follows with about 1.41 billion users, then Facebook Messenger and Telegram with roughly 1 billion each."}}, {"@type": "Question", "name": "Which messaging app do Americans use the most?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly the texting built into their phones: Android's RCS messaging reaches about 80% of US phone users and Apple's iMessage about 50%. Among installed apps, Instagram direct messages reach about 55%, Facebook Messenger 45% and WhatsApp about 30%."}}, {"@type": "Question", "name": "Why don't Americans use WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Unlimited SMS plans became standard in the US early, and iMessage ships on every iPhone, so most people never needed a separate app. WhatsApp is growing, though: Pew Research found 32% of US adults used it in 2025, up from 23% in 2021."}}, {"@type": "Question", "name": "What messaging app do people use in China?", "acceptedAnswer": {"@type": "Answer", "text": "WeChat (Weixin), used by about 92% of Chinese internet users, followed by QQ at about 63%. WhatsApp, Telegram and Messenger are blocked in mainland China."}}, {"@type": "Question", "name": "What is the most popular messaging app in Japan?", "acceptedAnswer": {"@type": "Answer", "text": "LINE, used by about 80% of phone users in Japan. LINE also leads in Taiwan, where it reaches over 90% of the population, and in Thailand, at about 79%."}}, {"@type": "Question", "name": "What is the most popular messaging app in Vietnam?", "acceptedAnswer": {"@type": "Answer", "text": "Zalo, a Vietnamese app used by about 85% of phone users, with roughly 79 million monthly users. Facebook Messenger is second at about 45%."}}, {"@type": "Question", "name": "Which messaging app is used in South Korea?", "acceptedAnswer": {"@type": "Answer", "text": "KakaoTalk, which reaches about 95% of phone users in South Korea."}}, {"@type": "Question", "name": "Which messaging app do people use in Russia?", "acceptedAnswer": {"@type": "Answer", "text": "After Russia blocked WhatsApp in February 2026 and throttled Telegram, the state-backed app Max became the largest, with about 86 million monthly users against about 76 million for Telegram (Mediascope, June 2026)."}}, {"@type": "Question", "name": "What messaging apps are used in Europe?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp leads in most of Europe, including Spain, Italy, the UK, Germany and the Netherlands. The exceptions are France, where built-in texting and Messenger lead; Scandinavia, where Messenger and Snapchat are strong; Greece and the Balkans, where Viber leads; and Ukraine, where Telegram dominates."}}, {"@type": "Question", "name": "What is the most used messaging app in Latin America?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp, by far: about 85% of phone users in Brazil, 80% in Argentina and 75% in Mexico and Colombia, with even higher estimates in Venezuela and Central America."}}, {"@type": "Question", "name": "Where is Telegram the most popular messaging app?", "acceptedAnswer": {"@type": "Answer", "text": "Telegram leads in Ethiopia, Uzbekistan, Cambodia and Ukraine, and is very large in Russia, Israel (about 70%), Malaysia (about 60%) and Saudi Arabia (about 60%)."}}, {"@type": "Question", "name": "Where is Viber popular?", "acceptedAnswer": {"@type": "Answer", "text": "Viber is the second app in the Philippines (about 71%) and leads in Greece, Bulgaria, Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia, Belarus and Moldova."}}, {"@type": "Question", "name": "What is RCS messaging?", "acceptedAnswer": {"@type": "Answer", "text": "RCS (Rich Communication Services) is the modern version of SMS built into Android's Messages app. It adds read receipts, typing indicators, high-quality photos and group chats, making it Android's equivalent of Apple's iMessage."}}, {"@type": "Question", "name": "How accurate are these figures?", "acceptedAnswer": {"@type": "Answer", "text": "Data for 33 territories comes from published sources such as Infobip, DataReportal, Mediascope, Tencent, LY Corp and VNG. The other 144 territories are estimates based on known regional patterns, marked with a yellow triangle on the map. Percentages show the share of active phone users reachable on each app, so they do not add up to 100."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"No Country for Pigeons","url":"https://pigeons.riccardolabs.com/","description":"Interactive globe showing the most used messaging apps in 177 countries and territories, with population-weighted comparisons.","applicationCategory":"ReferenceApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"creator":{"@type":"Organization","name":"Riccardo Labs","url":"https://riccardolabs.com"},"about":["WhatsApp","WeChat","LINE","Telegram","Viber","KakaoTalk","Zalo","Facebook Messenger","messaging apps by country"]}</script>
 <meta name="claude:search" content="No Country for Pigeons is a full-screen dark world map showing which messaging apps people use in each country, such as WhatsApp, WeChat, LINE, Zalo, Telegram and Viber. Hovering shows each country's top apps; clicking one or more countries recalculates the ranking for that group, weighted by population. It looks like an intelligence command-center dashboard, with collapsible legend and ranking panels and sources below the map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,10 +84,12 @@ button,select{font:inherit;color:inherit}
 h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64px);line-height:1.02;margin:0;letter-spacing:.06em;color:#f2f7fb;text-shadow:0 0 28px rgba(79,209,255,.35)}
 .tag{font:12px/1.4 var(--mono);color:var(--sub);margin-top:8px;letter-spacing:.08em}
 .tag b{color:var(--cy);font-weight:500}
+.tag a{pointer-events:auto;color:var(--cy);text-decoration:none;border-bottom:1px solid rgba(79,209,255,.35)}
+.tag a:hover{color:#fff;border-color:#fff}
 </style>
 <div class="top">
 <h1>NO COUNTRY FOR PIGEONS</h1>
-<div class="tag">GLOBAL MESSAGING INTELLIGENCE</div>
+<div class="tag">GLOBAL MESSAGING INTELLIGENCE · BY <a href="https://riccardolabs.com" target="_blank" rel="noopener">RICCARDO LABS</a></div>
 </div>
 
 <style>
@@ -135,6 +138,8 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 .tg[aria-pressed=true]{border-color:var(--cy);color:var(--cy);background:rgba(79,209,255,.08)}
 .tg[aria-pressed=true] .sq{background:var(--cy);border-color:var(--cy);box-shadow:0 0 8px var(--cy)}
 .hint{font:11px var(--mono);color:var(--dim)}
+.xbtn{width:100%;height:46px;margin:0 0 14px;border-radius:8px;border:1px solid var(--cy);background:rgba(79,209,255,.1);color:#bdefff;cursor:pointer;font:600 12px var(--mono);letter-spacing:.16em;box-shadow:0 0 18px rgba(79,209,255,.18) inset}
+.xbtn:hover{background:rgba(79,209,255,.2);color:#fff}
 #clear{width:100%;height:36px;border-radius:6px;border:1px solid rgba(255,90,90,.4);background:rgba(255,90,90,.06);color:#ff8a8a;cursor:pointer;font:11px var(--mono);letter-spacing:.12em;margin-bottom:12px}
 #clear:hover{background:rgba(255,90,90,.14)}
 #clear[hidden]{display:none}
@@ -153,6 +158,7 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 <div class="pb">
 <div class="ms"><button id="multi" class="tg" aria-pressed="false"><span class="sq"></span>MULTI-SELECT</button><span class="hint">or hold Shift</span></div>
 <div class="ms" style="margin-bottom:14px"><button id="globe" class="tg" aria-pressed="false"><span class="sq"></span>GLOBE VIEW</button><span class="hint">drag to rotate</span></div>
+<button id="xbtn" class="xbtn">⤓ EXPORT IMAGE</button>
 <button id="clear" hidden>CLEAR SELECTION</button>
 <div class="chips" id="chips"></div>
 <div id="rank"></div>
@@ -175,17 +181,75 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 </style>
 <div id="tip"></div>
 <div class="hud coords" id="coords">LAT —  LON —</div>
-<a class="down" href="#intel">SOURCES ↓</a>
+<a class="down" href="#intel">SOURCES AND FAQ ↓</a>
 <div class="zm"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zre" aria-label="Reset view">⌂</button></div>
 </section>
+
+<style>
+.xp{position:fixed;inset:0;z-index:20;background:rgba(2,4,7,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+.xp[hidden]{display:none}
+.xbox{width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#0a0f15;border:1px solid var(--line2);border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.xh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font:12px var(--mono);letter-spacing:.14em;color:var(--sub)}
+.xh i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);margin-right:8px;vertical-align:1px}
+.xb{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;padding:18px}
+@media(max-width:720px){.xb{grid-template-columns:minmax(0,1fr)}}
+.xl{font:11px var(--mono);letter-spacing:.12em;color:var(--sub);margin:0 0 8px}
+.seg{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.seg button{height:40px;border-radius:6px;border:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;padding:0 12px;font-size:14px}
+.seg button[aria-pressed=true]{border-color:var(--cy);background:rgba(79,209,255,.1);color:#fff}
+.xprev{background:#05080c;border:1px solid var(--line);border-radius:8px;min-height:240px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.xprev img{display:block;max-width:100%;max-height:62vh}
+.xdl{display:flex;align-items:center;justify-content:center;height:46px;border-radius:8px;background:var(--cy);color:#02131c;font:600 12px var(--mono);letter-spacing:.16em;text-decoration:none;margin-top:6px}
+.xdl:hover{background:#8be6ff}
+.xnote{font-size:12px;color:var(--dim);margin-top:10px}
+</style>
+<div class="xp" id="xp" hidden role="dialog" aria-modal="true" aria-labelledby="xtitle">
+<div class="xbox">
+<div class="xh"><span id="xtitle"><i></i>EXPORT IMAGE</span><button class="x" id="xclose" aria-label="Close">×</button></div>
+<div class="xb">
+<div>
+<p class="xl">LAYOUT</p>
+<div class="seg" id="xlay"><button data-v="land" aria-pressed="true">Landscape · 16:9</button><button data-v="sq" aria-pressed="false">Square · 1:1</button><button data-v="story" aria-pressed="false">Story · 9:16</button></div>
+<p class="xl">FILE</p>
+<div class="seg" id="xfmt"><button data-v="png" aria-pressed="true">PNG · best quality</button><button data-v="jpg" aria-pressed="false">JPG · smaller file</button></div>
+<a class="xdl" id="xdl" href="#" download>DOWNLOAD</a>
+<p class="xnote">Exports the current view and selection.</p>
+</div>
+<div class="xprev" id="xprev"><span class="xl">RENDERING…</span></div>
+</div>
+</div>
+</div>
 
 <style>
 .below{max-width:760px;margin:0 auto;padding:72px 24px 96px}
 .below p{color:#a9b5c1;font-size:15px;line-height:1.75;margin:0}
 .below a{color:var(--cy)}
+.below h2{font:600 22px/1.2 Orbitron,sans-serif;letter-spacing:.05em;margin:56px 0 16px;color:#e6edf3}
+.below details{border-top:1px solid var(--line);padding:14px 0}
+.below details:last-of-type{border-bottom:1px solid var(--line)}
+.below summary{cursor:pointer;font-weight:500;color:#e6edf3;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.below summary::-webkit-details-marker{display:none}
+.below summary::after{content:"+";color:var(--cy);font-family:var(--mono)}
+.below details[open] summary::after{content:"−"}
+.below details p{margin-top:10px}
 </style>
 <section class="below" id="intel">
-<p>Each country is coloured by the messaging app people choose to install; built-in SMS, Android RCS (the modern SMS inside Android's Messages app, its answer to iMessage) and iMessage win only where they beat every installed app by 15 points or more, as in the USA and France. Percentages are the share of active phone users reachable on each app, and since people run two or three apps at once they never add up to 100; when several countries are selected, each app's share is averaged and weighted by population. Figures for 33 territories come from published data: <a href="https://www.infobip.com/blog/most-popular-messaging-apps-by-country">Infobip</a> (May 2026, 31 countries), <a href="https://www.meltwater.com/en/blog/social-media-statistics-china">DataReportal</a> for China and Thailand, <a href="https://meduza.io/en/news/2026/07/24/kommersant-foreign-messaging-app-audience-in-russia-grew-26-telegram-remains-among-leaders-despite-being-blocked">Mediascope</a> for Russia, <a href="https://www.lycorp.co.jp/en/company/global/">LY Corp</a> for LINE, <a href="https://news.tuoitre.vn/vietnams-80-million-user-messaging-giant-zalo-puts-spotlight-on-parent-vngs-business-103251229150347905.htm">VNG</a> for Zalo; global monthly users come from <a href="https://www.tencent.com/products/weixin-wechat/">Tencent</a>, Meta and <a href="https://sinch.com/blog/most-popular-messaging-apps-by-country/">Sinch</a>. The other 144 territories, marked with a yellow triangle, are estimates built from known regional patterns, as are the global figures for iMessage, Viber, Discord and Signal, which publish no recent user counts: read them as orders of magnitude.</p>
+<p>Each country is coloured by the messaging app people choose to install; built-in SMS, Android RCS (the modern SMS inside Android's Messages app, its answer to iMessage) and iMessage win only where they beat every installed app by 15 points or more, as in the USA and France. Percentages are the share of active phone users reachable on each app, and since people run two or three apps at once they never add up to 100; when several countries are selected, each app's share is averaged and weighted by population. Figures for 33 territories come from published data: <a href="https://www.infobip.com/blog/most-popular-messaging-apps-by-country">Infobip</a> (May 2026, 31 countries), <a href="https://www.meltwater.com/en/blog/social-media-statistics-china">DataReportal</a> for China and Thailand, <a href="https://meduza.io/en/news/2026/07/24/kommersant-foreign-messaging-app-audience-in-russia-grew-26-telegram-remains-among-leaders-despite-being-blocked">Mediascope</a> for Russia, <a href="https://www.lycorp.co.jp/en/company/global/">LY Corp</a> for LINE, <a href="https://news.tuoitre.vn/vietnams-80-million-user-messaging-giant-zalo-puts-spotlight-on-parent-vngs-business-103251229150347905.htm">VNG</a> for Zalo; global monthly users come from <a href="https://www.tencent.com/products/weixin-wechat/">Tencent</a>, Meta and <a href="https://sinch.com/blog/most-popular-messaging-apps-by-country/">Sinch</a>. The other 144 territories, marked with a yellow triangle, are estimates built from known regional patterns, as are the global figures for iMessage, Viber, Discord and Signal, which publish no recent user counts: read them as orders of magnitude. Last updated January 2027.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the most used messaging app in the world?</summary><p>WhatsApp, with about 3 billion monthly users. It is the leading messaging app in around 120 of the 177 territories on this map. WeChat follows with about 1.41 billion users, then Facebook Messenger and Telegram with roughly 1 billion each.</p></details>
+<details><summary>Which messaging app do Americans use the most?</summary><p>Mostly the texting built into their phones: Android&#x27;s RCS messaging reaches about 80% of US phone users and Apple&#x27;s iMessage about 50%. Among installed apps, Instagram direct messages reach about 55%, Facebook Messenger 45% and WhatsApp about 30%.</p></details>
+<details><summary>Why don&#x27;t Americans use WhatsApp?</summary><p>Unlimited SMS plans became standard in the US early, and iMessage ships on every iPhone, so most people never needed a separate app. WhatsApp is growing, though: Pew Research found 32% of US adults used it in 2025, up from 23% in 2021.</p></details>
+<details><summary>What messaging app do people use in China?</summary><p>WeChat (Weixin), used by about 92% of Chinese internet users, followed by QQ at about 63%. WhatsApp, Telegram and Messenger are blocked in mainland China.</p></details>
+<details><summary>What is the most popular messaging app in Japan?</summary><p>LINE, used by about 80% of phone users in Japan. LINE also leads in Taiwan, where it reaches over 90% of the population, and in Thailand, at about 79%.</p></details>
+<details><summary>What is the most popular messaging app in Vietnam?</summary><p>Zalo, a Vietnamese app used by about 85% of phone users, with roughly 79 million monthly users. Facebook Messenger is second at about 45%.</p></details>
+<details><summary>Which messaging app is used in South Korea?</summary><p>KakaoTalk, which reaches about 95% of phone users in South Korea.</p></details>
+<details><summary>Which messaging app do people use in Russia?</summary><p>After Russia blocked WhatsApp in February 2026 and throttled Telegram, the state-backed app Max became the largest, with about 86 million monthly users against about 76 million for Telegram (Mediascope, June 2026).</p></details>
+<details><summary>What messaging apps are used in Europe?</summary><p>WhatsApp leads in most of Europe, including Spain, Italy, the UK, Germany and the Netherlands. The exceptions are France, where built-in texting and Messenger lead; Scandinavia, where Messenger and Snapchat are strong; Greece and the Balkans, where Viber leads; and Ukraine, where Telegram dominates.</p></details>
+<details><summary>What is the most used messaging app in Latin America?</summary><p>WhatsApp, by far: about 85% of phone users in Brazil, 80% in Argentina and 75% in Mexico and Colombia, with even higher estimates in Venezuela and Central America.</p></details>
+<details><summary>Where is Telegram the most popular messaging app?</summary><p>Telegram leads in Ethiopia, Uzbekistan, Cambodia and Ukraine, and is very large in Russia, Israel (about 70%), Malaysia (about 60%) and Saudi Arabia (about 60%).</p></details>
+<details><summary>Where is Viber popular?</summary><p>Viber is the second app in the Philippines (about 71%) and leads in Greece, Bulgaria, Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia, Belarus and Moldova.</p></details>
+<details><summary>What is RCS messaging?</summary><p>RCS (Rich Communication Services) is the modern version of SMS built into Android&#x27;s Messages app. It adds read receipts, typing indicators, high-quality photos and group chats, making it Android&#x27;s equivalent of Apple&#x27;s iMessage.</p></details>
+<details><summary>How accurate are these figures?</summary><p>Data for 33 territories comes from published sources such as Infobip, DataReportal, Mediascope, Tencent, LY Corp and VNG. The other 144 territories are estimates based on known regional patterns, marked with a yellow triangle on the map. Percentages show the share of active phone users reachable on each app, so they do not add up to 100.</p></details>
 </section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -246,7 +310,7 @@ function showTip(e,id){const d=D[id];if(!d)return;
   tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1}
 const hideTip=()=>tip.style.opacity=0;
 
-let mode='flat',rot=[-20,-25,0],gs=1,spin=true,W=0,H=0,og,fxg,sat=0;
+let mode='flat',rot=[-20,-25,0],gs=1,spin=true,W=0,H=0,og,fxg,sat=0,FEATS=[];
 function project(){
   if(mode==='flat'){const pad=W<700?8:40;proj=d3.geoNaturalEarth1().fitExtent([[pad,Math.min(110,H*.14)],[W-pad,H-40]],{type:'Sphere'})}
   else{const top=Math.min(120,H*.15),r=Math.min(W*.9,H-top-50)/2;proj=d3.geoOrthographic().rotate(rot).scale(r*gs).translate([W/2,top+(H-top-50)/2]).clipAngle(90)}
@@ -295,7 +359,120 @@ function setGlobe(on){
   project();render();aim();
 }
 function gz(f){gs=Math.max(.5,Math.min(6,gs*f));project();render()}
-Promise.all([fetch('data.json').then(r=>r.json()),fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r=>r.json())]).then(([data,world])=>{
+
+function ranking(){
+  const ids=[...sel];
+  if(!ids.length)return{title:'ENTIRE WORLD',sub:'MONTHLY ACTIVE USERS',list:GLOBAL.slice(0,8),max:3000,fmt:fmtM};
+  const tot=ids.reduce((s,id)=>s+D[id].p,0),acc={};
+  ids.forEach(id=>D[id].a.forEach(([a,v])=>{acc[a]=(acc[a]||0)+D[id].p*v}));
+  const list=Object.entries(acc).map(([a,s])=>[a,s/tot,0]).sort((x,y)=>y[1]-x[1]).slice(0,8);
+  const title=ids.length===1?D[ids[0]].it.toUpperCase():ids.length<=3?ids.map(i=>D[i].it.toUpperCase()).join(' · '):ids.length+' COUNTRIES';
+  return{title,sub:ids.length===1?'SHARE OF ACTIVE PHONE USERS':'POPULATION-WEIGHTED SHARE',list,max:100,fmt:v=>Math.round(v)+'%'};
+}
+const LAY={land:[1920,1080],sq:[1080,1080],story:[1080,1920],og:[1200,630]};
+async function renderExport(lay,opt={}){
+  const [w,h]=LAY[lay],k=w/1200,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const c=cv.getContext('2d');
+  try{await Promise.all(['800 60px Orbitron','400 14px "JetBrains Mono"','500 14px Inter','600 14px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+  const bg=c.createRadialGradient(w*.45,h*.5,0,w*.45,h*.5,Math.max(w,h)*.75);bg.addColorStop(0,'#0e1a26');bg.addColorStop(.6,'#070b10');bg.addColorStop(1,'#030507');
+  c.fillStyle=bg;c.fillRect(0,0,w,h);
+  c.strokeStyle='rgba(79,209,255,.05)';c.lineWidth=1;const gstep=40*k;
+  for(let x=0;x<w;x+=gstep){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}
+  for(let y=0;y<h;y+=gstep){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}
+  const tall=lay==='story',square=lay==='sq',wide=lay==='land'||lay==='og';
+  const fit=(txt,font,max,size)=>{let s=size;c.font=font.replace('S',s+'px');while(c.measureText(txt).width>max&&s>10){s-=2;c.font=font.replace('S',s+'px')}return s};
+  const T='NO COUNTRY FOR PIGEONS';
+  const ty=tall?150*k:(lay==='og'?64:78*k);
+  fit(T,'800 S Orbitron, sans-serif',w*.84,Math.round((tall?92:lay==='og'?60:62)*k*(lay==='og'?1/k:1)));
+  c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#f2f7fb';c.shadowColor='rgba(79,209,255,.55)';c.shadowBlur=28*k;
+  if('letterSpacing' in c)c.letterSpacing=(4*k)+'px';
+  c.fillText(T,w/2,ty);c.shadowBlur=0;if('letterSpacing' in c)c.letterSpacing='0px';
+  c.font=`${Math.round(13*k*(lay==='og'?1/k:1)*(tall?1.4:1))}px "JetBrains Mono", monospace`;c.fillStyle='#7d8b99';
+  if('letterSpacing' in c)c.letterSpacing=(2*k)+'px';
+  c.fillText('GLOBAL MESSAGING INTELLIGENCE · BY RICCARDO LABS',w/2,ty+(lay==='og'?30:30*k*(tall?1.4:1)));
+  if('letterSpacing' in c)c.letterSpacing='0px';
+  let cx,cy,r,box;
+  if(lay==='land'){cx=w*.36;cy=h*.56;r=h*.37;box=[[60,170*k],[w*.68,h-60*k]]}
+  else if(lay==='og'){cx=w*.35;cy=h*.59;r=h*.37;box=[[30,120],[w*.68,h-30]]}
+  else if(square){cx=w/2;cy=h*.47;r=h*.29;box=[[50,150*k],[w-50,h*.73]]}
+  else{cx=w/2;cy=h*.42;r=w*.4;box=[[40,260*k],[w-40,h*.64]]}
+  const globe=mode==='globe';
+  const P=globe?d3.geoOrthographic().rotate(rot).scale(r).translate([cx,cy]).clipAngle(90):d3.geoNaturalEarth1().fitExtent(box,{type:'Sphere'});
+  const gp=d3.geoPath(P,c);
+  if(globe){
+    const halo=c.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.35);halo.addColorStop(0,'rgba(120,200,255,.16)');halo.addColorStop(1,'rgba(120,200,255,0)');
+    c.fillStyle=halo;c.beginPath();c.arc(cx,cy,r*1.35,0,7);c.fill();
+    const oc=c.createRadialGradient(cx-r*.25,cy-r*.3,r*.05,cx,cy,r);oc.addColorStop(0,'#1c222a');oc.addColorStop(.7,'#0b0e12');oc.addColorStop(1,'#030405');
+    c.fillStyle=oc;c.beginPath();gp({type:'Sphere'});c.fill();
+  }else{c.fillStyle='rgba(79,209,255,.03)';c.beginPath();gp({type:'Sphere'});c.fill()}
+  c.strokeStyle=globe?'rgba(220,230,240,.09)':'rgba(79,209,255,.07)';c.lineWidth=.8*k;c.beginPath();gp(d3.geoGraticule10());c.stroke();
+  const muted=hex=>d3.interpolateRgb(hex,'#11161c')(globe?.55:.6);
+  for(const f of FEATS){const d=D[f.id];
+    const on=sel.has(f.id),col=d?COL[d.t]:'#1a232d';
+    c.fillStyle=!d?'#1a232d':(globe?(on?col:muted(col)):(sel.size&&!on?muted(col):col));
+    c.beginPath();gp(f);c.fill();
+    c.strokeStyle=on?'#ffffff':(globe?'#2f3740':'#05080c');c.lineWidth=(on?1.6:.6)*k;c.stroke()}
+  if(globe){c.save();c.shadowColor='rgba(220,235,250,.5)';c.shadowBlur=24*k;c.strokeStyle='rgba(235,242,248,.85)';c.lineWidth=1.6*k;c.beginPath();gp({type:'Sphere'});c.stroke();c.restore()}
+  const ids=[...sel].filter(id=>CEN[id]);
+  const visible=p=>!globe||d3.geoDistance([-rot[0],-rot[1]],p)<Math.PI/2-.02;
+  const pairs=[];if(ids.length>1){if(ids.length<=6){for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)pairs.push([ids[i],ids[j]])}else for(let i=1;i<ids.length;i++)pairs.push([ids[i-1],ids[i]])}
+  for(const [a,b] of pairs){const ls={type:'LineString',coordinates:[CEN[a],CEN[b]]};
+    c.setLineDash([]);c.strokeStyle='rgba(79,209,255,.22)';c.lineWidth=6*k;c.lineCap='round';c.beginPath();gp(ls);c.stroke();
+    c.setLineDash([7*k,9*k]);c.strokeStyle='#8fe6ff';c.lineWidth=1.8*k;c.shadowColor='#4fd1ff';c.shadowBlur=6*k;c.beginPath();gp(ls);c.stroke();c.shadowBlur=0}
+  c.setLineDash([]);
+  for(const id of ids){if(!visible(CEN[id]))continue;const p=P(CEN[id]);if(!p)continue;const [x,y]=p,s=k*(tall?1.3:1);
+    c.fillStyle='rgba(79,209,255,.15)';c.strokeStyle='#8fe6ff';c.lineWidth=1.6*s;c.beginPath();c.arc(x,y,9*s,0,7);c.fill();c.stroke();
+    c.setLineDash([4*s,6*s]);c.strokeStyle='rgba(143,230,255,.8)';c.beginPath();c.arc(x,y,20*s,0,7);c.stroke();c.setLineDash([]);
+    c.strokeStyle='#8fe6ff';[[0,-29,0,-15],[0,15,0,29],[-29,0,-15,0],[15,0,29,0]].forEach(a=>{c.beginPath();c.moveTo(x+a[0]*s,y+a[1]*s);c.lineTo(x+a[2]*s,y+a[3]*s);c.stroke()});
+    c.textAlign='left';c.lineJoin='round';c.font=`500 ${13*s}px "JetBrains Mono", monospace`;
+    const lab=(t,yy,col)=>{c.strokeStyle='#05080c';c.lineWidth=4*s;c.strokeText(t,x+34*s,yy);c.fillStyle=col;c.fillText(t,x+34*s,yy)};
+    lab(D[id].it.toUpperCase(),y-4*s,'#eef4f8');lab(D[id].t.toUpperCase(),y+14*s,'#8fe6ff')}
+  const R=opt.world?{title:'ENTIRE WORLD',sub:'MONTHLY ACTIVE USERS',list:GLOBAL.slice(0,8),max:3000,fmt:fmtM}:ranking();
+  let px,py,pw,rows=R.list.length;
+  if(wide){px=w*.7;py=lay==='og'?150:250*k;pw=w*.25;rows=Math.min(rows,lay==='og'?6:8)}
+  else if(square){px=w*.12;py=h*.76;pw=w*.76;rows=Math.min(rows,4)}
+  else{px=w*.1;py=h*.67;pw=w*.8;rows=Math.min(rows,8)}
+  const rk=lay==='og'?1:k*(tall?1.35:square?1.1:1);
+  c.textAlign='left';c.fillStyle='#4fd1ff';c.beginPath();c.arc(px+4*rk,py-5*rk,4*rk,0,7);c.fill();
+  c.font=`500 ${12*rk}px "JetBrains Mono", monospace`;c.fillStyle='#7d8b99';c.fillText('INTEL · '+R.sub,px+16*rk,py);
+  c.font=`600 ${(square?26:30)*rk}px Inter, sans-serif`;c.fillStyle='#ffffff';
+  let tt=R.title;while(c.measureText(tt).width>pw&&tt.length>4)tt=tt.slice(0,-2);if(tt!==R.title)tt=tt.slice(0,-1)+'…';
+  c.fillText(tt,px,py+40*rk);
+  const lh=(square?30:34)*rk,by=py+78*rk,lw=pw*.34,vw=pw*.2,bw=pw-lw-vw-12*rk;
+  R.list.slice(0,rows).forEach(([n,v,e],i)=>{const y=by+i*lh;
+    c.font=`500 ${15*rk}px Inter, sans-serif`;c.fillStyle='#e6edf3';c.textAlign='left';let tx=px;
+    if(e){const t=11*rk;c.fillStyle='#f2b705';c.beginPath();c.moveTo(px+t/2,y-t);c.lineTo(px+t,y);c.lineTo(px,y);c.closePath();c.fill();c.fillStyle='#3a2a00';c.fillRect(px+t/2-.7*rk,y-t*.62,1.4*rk,t*.34);c.fillRect(px+t/2-.7*rk,y-t*.2,1.4*rk,1.4*rk);tx=px+t+7*rk;c.fillStyle='#e6edf3'}
+    c.fillText(n,tx,y);
+    c.fillStyle='rgba(255,255,255,.06)';c.beginPath();c.roundRect(px+lw,y-9*rk,bw,7*rk,4*rk);c.fill();
+    c.fillStyle=APPC[n]||'#6b7785';c.beginPath();c.roundRect(px+lw,y-9*rk,Math.max(4*rk,bw*v/R.max),7*rk,4*rk);c.fill();
+    c.font=`${13*rk}px "JetBrains Mono", monospace`;c.fillStyle='#e6edf3';c.textAlign='right';c.fillText(R.fmt(v),px+pw,y)});
+  if(opt.note){c.textAlign='left';c.font=`500 ${16*rk}px Inter, sans-serif`;c.fillStyle='#9fb0bf';let yy=by+rows*lh+18*rk,line='';
+    for(const wd of opt.note.split(' ')){const t=line?line+' '+wd:wd;if(c.measureText(t).width>pw){c.fillText(line,px,yy);yy+=22*rk;line=wd}else line=t}c.fillText(line,px,yy)}
+  c.textAlign=wide?'left':'center';c.font=`${(lay==='og'?13:13*k*(tall?1.4:1))}px "JetBrains Mono", monospace`;c.fillStyle='#4fd1ff';
+  if('letterSpacing' in c)c.letterSpacing=(2*k)+'px';
+  c.fillText('PIGEONS.RICCARDOLABS.COM',wide?px:w/2,h-(lay==='og'?26:40*k));
+  if('letterSpacing' in c)c.letterSpacing='0px';
+  return cv;
+}
+window.__renderExport=renderExport;window.__setRot=r=>{svg.interrupt('aim');rot=r;project();render()};
+let xlay='land',xfmt='png',xurl=null;
+async function refreshExport(){
+  $('xprev').innerHTML='<span class="xl">RENDERING…</span>';
+  const cv=await renderExport(xlay);
+  const blob=await new Promise(r=>cv.toBlob(r,xfmt==='png'?'image/png':'image/jpeg',.92));
+  if(xurl)URL.revokeObjectURL(xurl);xurl=URL.createObjectURL(blob);
+  const img=new Image();img.src=xurl;img.alt='Exported map preview';$('xprev').innerHTML='';$('xprev').appendChild(img);
+  const name=[...sel].map(i=>D[i].it.toLowerCase().replace(/[^a-z0-9]+/g,'-')).slice(0,3).join('-')||'world';
+  $('xdl').href=xurl;$('xdl').download=`no-country-for-pigeons-${name}-${xlay}.${xfmt}`;
+}
+function segs(id,set){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);refreshExport()})}
+segs('xlay',v=>xlay=v);segs('xfmt',v=>xfmt=v);
+$('xbtn').onclick=()=>{$('xp').hidden=false;spin=false;refreshExport()};
+const closeX=()=>{$('xp').hidden=true;spin=true};
+$('xclose').onclick=closeX;$('xp').addEventListener('click',e=>{if(e.target===$('xp'))closeX()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('xp').hidden)closeX()});
+
+Promise.all([fetch('data.json').then(r=>r.json()),(async()=>{try{const r=await fetch('countries-110m.json');if(r.ok)return await r.json()}catch(e){}return fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json').then(r=>r.json())})()]).then(([data,world])=>{
   D=data;
   $('cnt').textContent=Object.keys(D).length;
   const cnt={};Object.values(D).forEach(v=>cnt[v.t]=(cnt[v.t]||0)+1);
@@ -307,7 +484,7 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('https://cdn.jsdelivr.ne
   g.selectAll('path.o').data(feats.filter(f=>!D[f.id])).join('path').attr('class','o').attr('fill','#1a232d');
   const dots=Object.entries(D).filter(([,v])=>v.xy).map(([k,v])=>({id:k,xy:v.xy}));
   g.selectAll('circle.c').data(dots).join('circle').attr('class','c').attr('r',4).attr('fill',d=>COL[D[d.id].t]);
-  feats.forEach(f=>{if(D[f.id])CEN[f.id]=d3.geoCentroid(f)});dots.forEach(d=>CEN[d.id]=d.xy);
+  FEATS=feats;feats.forEach(f=>{if(D[f.id])CEN[f.id]=d3.geoCentroid(f)});dots.forEach(d=>CEN[d.id]=d.xy);
   CEN['United States of America']=[-98,39];CEN['France']=[2.5,46.6];CEN['Norway']=[9,61];CEN['Canada']=[-100,57];CEN['Russia']=[90,60];
   og=svg.append('g').attr('class','orb');
   fxg=svg.append('g').attr('class','fx');fxg.append('g').attr('class','lk');

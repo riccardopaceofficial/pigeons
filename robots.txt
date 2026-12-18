@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pigeons.riccardolabs.com/sitemap.xml

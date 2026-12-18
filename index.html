@@ -312,7 +312,7 @@ function panel(){
   if(g){g.selectAll('.c').classed('sel',d=>sel.has(d.id)).classed('dim',d=>sel.size>0&&!sel.has(d.id));fx();aim()}
 }
 let multi=false,selLabel=null;
-const REG=['North America','Central America & Caribbean','South America','Europe','Middle East','Africa','Central Asia','South Asia','East Asia','Southeast Asia','Oceania'];
+const REG=['North America','Central America & Caribbean','South America','Western Europe','Eastern Europe','Middle East','Africa','Central Asia','South Asia','East Asia','Southeast Asia','Oceania'];
 function pickRegion(r,add){const ids=Object.keys(D).filter(k=>D[k].r===r);
   if(add||multi){const all=ids.every(i=>sel.has(i));ids.forEach(i=>all?sel.delete(i):sel.add(i));selLabel=null}
   else if(selLabel===r){sel.clear();selLabel=null}

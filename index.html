@@ -159,6 +159,15 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 .tg .sq{width:10px;height:10px;border:1px solid var(--sub);border-radius:2px}
 .tg[aria-pressed=true]{border-color:var(--cy);color:var(--cy);background:rgba(79,209,255,.08)}
 .tg[aria-pressed=true] .sq{background:var(--cy);border-color:var(--cy);box-shadow:0 0 8px var(--cy)}
+.advbox .tg{padding:0 10px;letter-spacing:.1em}
+.advbox{border:1px solid var(--line);border-radius:8px;padding:10px;margin:-6px 0 14px;display:grid;gap:8px;background:rgba(79,209,255,.03)}
+.advbox[hidden]{display:none}
+.cbl{font:10px var(--mono);letter-spacing:.14em;color:var(--sub);margin-top:2px}
+#colorby{height:36px;border-radius:6px;border:1px solid var(--line2);background:#0b121a;color:var(--ink);padding:0 8px;font:13px Inter,sans-serif}
+#map .c.off{pointer-events:none}
+#map.gl.heat .c{filter:none}
+.grad{height:10px;border-radius:5px;margin:6px 0 4px}
+.gl{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--sub);letter-spacing:.06em}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .pair .tg{width:100%;justify-content:flex-start;padding:0 10px;white-space:nowrap;overflow:hidden}
 .pop{font:11px var(--mono);color:var(--sub);letter-spacing:.06em;margin:-4px 0 10px}
@@ -184,7 +193,12 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 <div class="ph"><span><i></i>INTEL · <b id="cnt" style="color:var(--cy);font-weight:500">177</b> TERRITORIES TRACKED</span><button class="x" id="cr" aria-label="Close panel">›</button></div>
 <div class="pb">
 <div class="ms"><button id="multi" class="tg" aria-pressed="false"><span class="sq"></span>MULTI-SELECT</button><span class="hint">or hold Shift</span></div>
-<div class="ms pair"><button id="globe" class="tg" aria-pressed="false"><span class="sq"></span>GLOBE VIEW</button><button id="units" class="tg" aria-pressed="false" aria-label="Show people next to percentages"><span class="sq"></span><span id="ulab">SHOW: %</span></button></div>
+<div class="ms pair"><button id="globe" class="tg" aria-pressed="false"><span class="sq"></span>GLOBE VIEW</button><button id="adv" class="tg" aria-pressed="false" aria-expanded="false" aria-controls="advbox"><span class="sq"></span>ADVANCED</button></div>
+<div class="advbox" id="advbox" hidden>
+<div class="pair" style="margin:0"><button id="units" class="tg" aria-pressed="false"><span class="sq"></span>POPULATION</button><button id="vonly" class="tg" aria-pressed="false"><span class="sq"></span>VERIFIED</button></div>
+<label class="cbl" for="colorby">COLOR MAP BY</label>
+<select id="colorby"><option value="">Top app per country</option><option value="WhatsApp">WhatsApp share</option><option value="Messenger">Messenger share</option><option value="Telegram">Telegram share</option><option value="Viber">Viber share</option><option value="Instagram">Instagram share</option><option value="WeChat">WeChat share</option><option value="LINE">LINE share</option><option value="KakaoTalk">KakaoTalk share</option><option value="Zalo">Zalo share</option><option value="Max">Max share</option><option value="Android RCS">Android RCS share</option><option value="iMessage">iMessage share</option><option value="Snapchat">Snapchat share</option><option value="imo">imo share</option></select>
+</div>
 <button id="xbtn" class="xbtn">⤓ EXPORT IMAGE</button>
 <button id="clear" hidden>CLEAR SELECTION</button>
 <div class="chips" id="chips"></div>
@@ -321,18 +335,27 @@ function panel(){
   if(D&&Object.keys(D).length)regionsUI();
   if(g){g.selectAll('.c').classed('sel',d=>sel.has(d.id)).classed('dim',d=>sel.size>0&&!sel.has(d.id));fx();aim()}
 }
-let multi=false,selLabel=null;
+let multi=false,selLabel=null,VONLY=false,CBY='';
+function fillOf(id){const d=D[id];if(!d)return '#1a232d';if(VONLY&&d.e)return '#1a232d';
+  if(CBY){const v=(d.a.find(x=>x[0]===CBY)||[0,0])[1];return d3.interpolateRgb('#161d25',APPC[CBY]||'#4fd1ff')(.1+.9*v/100)}return COL[d.t]}
+function legendUI(){
+  if(CBY){const c=APPC[CBY]||'#4fd1ff';$('legend').innerHTML=`<div style="grid-column:1/-1"><div class="lg" style="font-size:13px"><span class="sw" style="background:${c}"></span>${esc(CBY)} share of phone users</div><div class="grad" style="background:linear-gradient(90deg,#161d25,${c})"></div><div class="gl"><span>0%</span><span>50%</span><span>100%</span></div>${VONLY?'<div class="gl" style="margin-top:8px"><span>GREY = ESTIMATE HIDDEN</span></div>':''}</div>`;return}
+  $('legend').innerHTML=Object.entries(COL).map(([k,c])=>`<div class="lg"><span class="sw" style="background:${c}"></span>${esc(k)}</div>`).join('')+(VONLY?`<div class="lg"><span class="sw" style="background:#1a232d;border:1px solid #3a434d"></span>Estimate hidden</div>`:`<div class="lg">${TRI}<span>Estimate</span></div>`)}
+function recolor(){if(!g)return;g.selectAll('.c').attr('fill',d=>fillOf(d.id)).classed('off',d=>VONLY&&D[d.id].e);svg.classed('heat',!!CBY);legendUI()}
 const REG=['North America','Central America & Caribbean','South America','Western Europe','Eastern Europe','Middle East','Africa','Central Asia','South Asia','East Asia','Southeast Asia','Oceania'];
-function pickRegion(r,add){const ids=Object.keys(D).filter(k=>D[k].r===r);
+function pickRegion(r,add){const ids=Object.keys(D).filter(k=>D[k].r===r&&!(VONLY&&D[k].e));
   if(add||multi){const all=ids.every(i=>sel.has(i));ids.forEach(i=>all?sel.delete(i):sel.add(i));selLabel=null}
   else if(selLabel===r){sel.clear();selLabel=null}
   else{sel.clear();ids.forEach(i=>sel.add(i));selLabel=r}
   panel();openP('r')}
-function regionsUI(){$('regions').innerHTML=REG.map(r=>`<button class="rg" data-r="${esc(r)}" aria-pressed="${selLabel===r}">${esc(r==='Central America & Caribbean'?'Central America':r)}<span>${Object.values(D).filter(v=>v.r===r).length}</span></button>`).join('')}
+function regionsUI(){$('regions').innerHTML=REG.map(r=>`<button class="rg" data-r="${esc(r)}" aria-pressed="${selLabel===r}">${esc(r==='Central America & Caribbean'?'Central America':r)}<span>${Object.values(D).filter(v=>v.r===r&&!(VONLY&&v.e)).length}</span></button>`).join('')}
 $('regions').addEventListener('click',e=>{const b=e.target.closest('.rg');if(b)pickRegion(b.dataset.r,e.shiftKey||e.metaKey||e.ctrlKey)});
-function pick(id,add){if(!D[id])return;selLabel=null;if(add||multi){sel.has(id)?sel.delete(id):sel.add(id)}else if(sel.size===1&&sel.has(id)){sel.clear()}else{sel.clear();sel.add(id)}panel();openP('r')}
+function pick(id,add){if(!D[id]||(VONLY&&D[id].e))return;selLabel=null;if(add||multi){sel.has(id)?sel.delete(id):sel.add(id)}else if(sel.size===1&&sel.has(id)){sel.clear()}else{sel.clear();sel.add(id)}panel();openP('r')}
 function toggle(id){if(!D[id])return;if(selLabel){sel.clear();selLabel=null;panel();return}sel.has(id)?sel.delete(id):sel.add(id);panel()}
-$('units').onclick=()=>{U=U?0:2;$('units').setAttribute('aria-pressed',U>0);$('ulab').textContent=ULAB[U];$('pr').classList.toggle('u2',U===2);panel()};
+$('units').onclick=()=>{U=U?0:2;$('units').setAttribute('aria-pressed',U>0);$('pr').classList.toggle('u2',U===2);panel()};
+$('adv').onclick=()=>{const o=$('advbox').hidden;$('advbox').hidden=!o;$('adv').setAttribute('aria-pressed',o);$('adv').setAttribute('aria-expanded',o)};
+$('vonly').onclick=()=>{VONLY=!VONLY;$('vonly').setAttribute('aria-pressed',VONLY);if(VONLY){[...sel].forEach(i=>{if(D[i].e)sel.delete(i)});if(selLabel)sel.size||(selLabel=null)}recolor();panel()};
+$('colorby').onchange=e=>{CBY=e.target.value;recolor()};
 $('multi').onclick=()=>{multi=!multi;$('multi').setAttribute('aria-pressed',multi)};
 $('clear').onclick=()=>{sel.clear();selLabel=null;panel()};
 const chipAct=c=>{if(!c.dataset.id){sel.clear();selLabel=null;panel()}else toggle(c.dataset.id)};
@@ -346,7 +369,7 @@ $('cr').onclick=()=>closeP('r');$('tr').onclick=()=>openP('r');
 document.querySelectorAll('.acc-h').forEach(b=>b.onclick=()=>{const p=b.parentElement,shut=p.classList.toggle('shut');b.setAttribute('aria-expanded',!shut)});
 if(innerWidth<900){closeP('r');document.querySelectorAll('.acc').forEach(p=>{p.classList.add('shut');p.querySelector('.acc-h').setAttribute('aria-expanded',false)})}
 
-$('legend').innerHTML=Object.entries(COL).map(([k,c])=>`<div class="lg"><span class="sw" style="background:${c}"></span>${esc(k)}<span class="k" data-k="${esc(k)}"></span></div>`).join('')+`<div class="lg">${TRI}<span>Estimate</span></div>`;
+legendUI();
 
 const tip=$('tip');
 function showTip(e,id){const d=D[id];if(!d)return;
@@ -454,8 +477,8 @@ async function renderExport(lay,opt={}){
   c.strokeStyle=globe?'rgba(220,230,240,.09)':'rgba(79,209,255,.07)';c.lineWidth=.8*k;c.beginPath();gp(d3.geoGraticule10());c.stroke();
   const muted=hex=>d3.interpolateRgb(hex,'#11161c')(globe?.55:.6);
   for(const f of FEATS){const d=D[f.id];
-    const on=sel.has(f.id),col=d?COL[d.t]:'#1a232d';
-    c.fillStyle=!d?'#1a232d':(globe?(on?col:muted(col)):(sel.size&&!on?muted(col):col));
+    const on=sel.has(f.id),col=fillOf(f.id);
+    c.fillStyle=!d?'#1a232d':(globe&&!CBY?(on?col:muted(col)):(sel.size&&!on?muted(col):col));
     c.beginPath();gp(f);c.fill();
     c.strokeStyle=on?'#ffffff':(globe?'#2f3740':'#05080c');c.lineWidth=(on?1.6:.6)*k;c.stroke()}
   if(globe){c.save();c.shadowColor='rgba(220,235,250,.5)';c.shadowBlur=24*k;c.strokeStyle='rgba(235,242,248,.85)';c.lineWidth=1.6*k;c.beginPath();gp({type:'Sphere'});c.stroke();c.restore()}
@@ -526,10 +549,10 @@ Promise.all([fetch('data.json').then(r=>r.json()),(async()=>{try{const r=await f
   const feats=topojson.feature(world,world.objects.countries).features.filter(f=>f.properties.name!=='Antarctica').map(f=>Object.assign(f,{id:f.properties.name}));
   svg=d3.select('#map');g=svg.append('g');
   g.append('path').attr('class','sph');g.append('path').attr('class','grat');
-  g.selectAll('path.c').data(feats.filter(f=>D[f.id])).join('path').attr('class','c').attr('fill',d=>COL[D[d.id].t]);
+  g.selectAll('path.c').data(feats.filter(f=>D[f.id])).join('path').attr('class','c').attr('fill',d=>fillOf(d.id));
   g.selectAll('path.o').data(feats.filter(f=>!D[f.id])).join('path').attr('class','o').attr('fill','#1a232d');
   const dots=Object.entries(D).filter(([,v])=>v.xy).map(([k,v])=>({id:k,xy:v.xy}));
-  g.selectAll('circle.c').data(dots).join('circle').attr('class','c').attr('r',4).attr('fill',d=>COL[D[d.id].t]);
+  g.selectAll('circle.c').data(dots).join('circle').attr('class','c').attr('r',4).attr('fill',d=>fillOf(d.id));
   FEATS=feats;feats.forEach(f=>{if(D[f.id])CEN[f.id]=d3.geoCentroid(f)});dots.forEach(d=>CEN[d.id]=d.xy);
   CEN['United States of America']=[-98,39];CEN['France']=[2.5,46.6];CEN['Norway']=[9,61];CEN['Canada']=[-100,57];CEN['Russia']=[90,60];
   og=svg.append('g').attr('class','orb');

@@ -89,7 +89,7 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 </style>
 <div class="top">
 <h1>NO COUNTRY FOR PIGEONS</h1>
-<div class="tag">GLOBAL MESSAGING INTELLIGENCE · BY <a href="https://riccardolabs.com" target="_blank" rel="noopener">RICCARDO LABS</a></div>
+<div class="tag">GLOBAL MESSAGING INTELLIGENCE BY <a href="https://riccardolabs.com" target="_blank" rel="noopener">RICCARDO LABS</a></div>
 </div>
 
 <style>
@@ -193,8 +193,8 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 <div class="ph"><span><i></i>INTEL · <b id="cnt" style="color:var(--cy);font-weight:500">177</b> TERRITORIES TRACKED</span><button class="x" id="cr" aria-label="Close panel">›</button></div>
 <div class="pb">
 <div class="ms"><button id="multi" class="tg" aria-pressed="false"><span class="sq"></span>MULTI-SELECT</button><span class="hint">or hold Shift</span></div>
-<div class="ms pair"><button id="globe" class="tg" aria-pressed="false"><span class="sq"></span>GLOBE VIEW</button><button id="adv" class="tg" aria-pressed="false" aria-expanded="false" aria-controls="advbox"><span class="sq"></span>ADVANCED</button></div>
-<div class="advbox" id="advbox" hidden>
+<div class="ms pair"><button id="globe" class="tg" aria-pressed="false"><span class="sq"></span>GLOBE VIEW</button><button id="adv" class="tg" aria-pressed="true" aria-expanded="true" aria-controls="advbox"><span class="sq"></span>ADVANCED</button></div>
+<div class="advbox" id="advbox">
 <div class="pair" style="margin:0"><button id="units" class="tg" aria-pressed="false"><span class="sq"></span>POPULATION</button><button id="vonly" class="tg" aria-pressed="false"><span class="sq"></span>VERIFIED</button></div>
 <label class="cbl" for="colorby">COLOR MAP BY</label>
 <select id="colorby"><option value="">Top app per country</option><option value="WhatsApp">WhatsApp share</option><option value="Messenger">Messenger share</option><option value="Telegram">Telegram share</option><option value="Viber">Viber share</option><option value="Instagram">Instagram share</option><option value="WeChat">WeChat share</option><option value="LINE">LINE share</option><option value="KakaoTalk">KakaoTalk share</option><option value="Zalo">Zalo share</option><option value="Max">Max share</option><option value="Android RCS">Android RCS share</option><option value="iMessage">iMessage share</option><option value="Snapchat">Snapchat share</option><option value="imo">imo share</option></select>
@@ -458,7 +458,7 @@ async function renderExport(lay,opt={}){
   c.fillText(T,w/2,ty);c.shadowBlur=0;if('letterSpacing' in c)c.letterSpacing='0px';
   c.font=`${Math.round(13*k*(lay==='og'?1/k:1)*(tall?1.4:1))}px "JetBrains Mono", monospace`;c.fillStyle='#7d8b99';
   if('letterSpacing' in c)c.letterSpacing=(2*k)+'px';
-  c.fillText('GLOBAL MESSAGING INTELLIGENCE · BY RICCARDO LABS',w/2,ty+(lay==='og'?30:30*k*(tall?1.4:1)));
+  c.fillText('GLOBAL MESSAGING INTELLIGENCE BY RICCARDO LABS',w/2,ty+(lay==='og'?30:30*k*(tall?1.4:1)));
   if('letterSpacing' in c)c.letterSpacing='0px';
   let cx,cy,r,box;
   if(lay==='land'){cx=w*.36;cy=h*.56;r=h*.37;box=[[60,170*k],[w*.68,h-60*k]]}

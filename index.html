@@ -208,6 +208,8 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 <div class="xh"><span id="xtitle"><i></i>EXPORT IMAGE</span><button class="x" id="xclose" aria-label="Close">×</button></div>
 <div class="xb">
 <div>
+<p class="xl">VIEW</p>
+<div class="seg" id="xview"><button data-v="globe" aria-pressed="true">Globe</button><button data-v="flat" aria-pressed="false">Flat map</button></div>
 <p class="xl">LAYOUT</p>
 <div class="seg" id="xlay"><button data-v="land" aria-pressed="true">Landscape · 16:9</button><button data-v="sq" aria-pressed="false">Square · 1:1</button><button data-v="story" aria-pressed="false">Story · 9:16</button></div>
 <p class="xl">FILE</p>
@@ -396,7 +398,7 @@ async function renderExport(lay,opt={}){
   else if(lay==='og'){cx=w*.35;cy=h*.59;r=h*.37;box=[[30,120],[w*.68,h-30]]}
   else if(square){cx=w/2;cy=h*.47;r=h*.29;box=[[50,150*k],[w-50,h*.73]]}
   else{cx=w/2;cy=h*.42;r=w*.4;box=[[40,260*k],[w-40,h*.64]]}
-  const globe=mode==='globe';
+  const globe=(opt.view||mode)==='globe';
   const P=globe?d3.geoOrthographic().rotate(rot).scale(r).translate([cx,cy]).clipAngle(90):d3.geoNaturalEarth1().fitExtent(box,{type:'Sphere'});
   const gp=d3.geoPath(P,c);
   if(globe){
@@ -436,7 +438,7 @@ async function renderExport(lay,opt={}){
   c.textAlign='left';c.fillStyle='#4fd1ff';c.beginPath();c.arc(px+4*rk,py-5*rk,4*rk,0,7);c.fill();
   c.font=`500 ${12*rk}px "JetBrains Mono", monospace`;c.fillStyle='#7d8b99';c.fillText('INTEL · '+R.sub,px+16*rk,py);
   c.font=`600 ${(square?26:30)*rk}px Inter, sans-serif`;c.fillStyle='#ffffff';
-  let tt=R.title;while(c.measureText(tt).width>pw&&tt.length>4)tt=tt.slice(0,-2);if(tt!==R.title)tt=tt.slice(0,-1)+'…';
+  let tt=R.title;if(c.measureText(tt).width>pw&&sel.size>1&&!opt.world)tt=sel.size+' COUNTRIES';while(c.measureText(tt).width>pw&&tt.length>4)tt=tt.slice(0,-2);if(tt!==R.title)tt=tt.slice(0,-1)+'…';
   c.fillText(tt,px,py+40*rk);
   const lh=(square?30:34)*rk,by=py+78*rk,lw=pw*.34,vw=pw*.2,bw=pw-lw-vw-12*rk;
   R.list.slice(0,rows).forEach(([n,v,e],i)=>{const y=by+i*lh;
@@ -455,19 +457,19 @@ async function renderExport(lay,opt={}){
   return cv;
 }
 window.__renderExport=renderExport;window.__setRot=r=>{svg.interrupt('aim');rot=r;project();render()};
-let xlay='land',xfmt='png',xurl=null;
+let xlay='land',xfmt='png',xview='globe',xurl=null;
 async function refreshExport(){
   $('xprev').innerHTML='<span class="xl">RENDERING…</span>';
-  const cv=await renderExport(xlay);
+  const cv=await renderExport(xlay,{view:xview});
   const blob=await new Promise(r=>cv.toBlob(r,xfmt==='png'?'image/png':'image/jpeg',.92));
   if(xurl)URL.revokeObjectURL(xurl);xurl=URL.createObjectURL(blob);
   const img=new Image();img.src=xurl;img.alt='Exported map preview';$('xprev').innerHTML='';$('xprev').appendChild(img);
-  const name=[...sel].map(i=>D[i].it.toLowerCase().replace(/[^a-z0-9]+/g,'-')).slice(0,3).join('-')||'world';
+  const name=(xview==='flat'?'map-':'')+([...sel].map(i=>D[i].it.toLowerCase().replace(/[^a-z0-9]+/g,'-')).slice(0,3).join('-')||'world');
   $('xdl').href=xurl;$('xdl').download=`no-country-for-pigeons-${name}-${xlay}.${xfmt}`;
 }
 function segs(id,set){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);refreshExport()})}
-segs('xlay',v=>xlay=v);segs('xfmt',v=>xfmt=v);
-$('xbtn').onclick=()=>{$('xp').hidden=false;spin=false;refreshExport()};
+segs('xlay',v=>xlay=v);segs('xview',v=>xview=v);segs('xfmt',v=>xfmt=v);
+$('xbtn').onclick=()=>{xview=mode;[...$('xview').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===xview));$('xp').hidden=false;spin=false;refreshExport()};
 const closeX=()=>{$('xp').hidden=true;spin=true};
 $('xclose').onclick=closeX;$('xp').addEventListener('click',e=>{if(e.target===$('xp'))closeX()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('xp').hidden)closeX()});

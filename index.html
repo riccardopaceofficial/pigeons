@@ -159,6 +159,11 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 .tg .sq{width:10px;height:10px;border:1px solid var(--sub);border-radius:2px}
 .tg[aria-pressed=true]{border-color:var(--cy);color:var(--cy);background:rgba(79,209,255,.08)}
 .tg[aria-pressed=true] .sq{background:var(--cy);border-color:var(--cy);box-shadow:0 0 8px var(--cy)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pair .tg{width:100%;justify-content:flex-start;padding:0 10px;white-space:nowrap;overflow:hidden}
+.pop{font:11px var(--mono);color:var(--sub);letter-spacing:.06em;margin:-4px 0 10px}
+#pr.u2 .row{grid-template-columns:96px minmax(0,1fr) 118px}
+#tip.u2{width:290px}#tip.u2 .row{grid-template-columns:84px minmax(0,1fr) 96px}
 .hint{font:11px var(--mono);color:var(--dim)}
 .xbtn{width:100%;height:46px;margin:0 0 14px;border-radius:8px;border:1px solid var(--cy);background:rgba(79,209,255,.1);color:#bdefff;cursor:pointer;font:600 12px var(--mono);letter-spacing:.16em;box-shadow:0 0 18px rgba(79,209,255,.18) inset}
 .xbtn:hover{background:rgba(79,209,255,.2);color:#fff}
@@ -179,10 +184,11 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 <div class="ph"><span><i></i>INTEL · <b id="cnt" style="color:var(--cy);font-weight:500">177</b> TERRITORIES TRACKED</span><button class="x" id="cr" aria-label="Close panel">›</button></div>
 <div class="pb">
 <div class="ms"><button id="multi" class="tg" aria-pressed="false"><span class="sq"></span>MULTI-SELECT</button><span class="hint">or hold Shift</span></div>
-<div class="ms" style="margin-bottom:14px"><button id="globe" class="tg" aria-pressed="false"><span class="sq"></span>GLOBE VIEW</button><span class="hint">drag to rotate</span></div>
+<div class="ms pair"><button id="globe" class="tg" aria-pressed="false"><span class="sq"></span>GLOBE VIEW</button><button id="units" class="tg" aria-pressed="false" aria-label="Show people next to percentages"><span class="sq"></span><span id="ulab">SHOW: %</span></button></div>
 <button id="xbtn" class="xbtn">⤓ EXPORT IMAGE</button>
 <button id="clear" hidden>CLEAR SELECTION</button>
 <div class="chips" id="chips"></div>
+<div class="pop" id="pop"></div>
 <div id="rank"></div>
 <div id="pnote"></div>
 </div>
@@ -258,7 +264,7 @@ h1{font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(26px,4.6vw,64
 .below details p{margin-top:10px}
 </style>
 <section class="below" id="intel">
-<p>Each country is coloured by the messaging app people choose to install; built-in SMS, Android RCS (the modern SMS inside Android's Messages app, its answer to iMessage) and iMessage win only where they beat every installed app by 15 points or more, as in the USA and France. Percentages are the share of active phone users reachable on each app, and since people run two or three apps at once they never add up to 100; when several countries are selected, each app's share is averaged and weighted by population. Figures for 33 territories come from published data: <a href="https://www.infobip.com/blog/most-popular-messaging-apps-by-country">Infobip</a> (May 2026, 31 countries), <a href="https://www.meltwater.com/en/blog/social-media-statistics-china">DataReportal</a> for China and Thailand, <a href="https://meduza.io/en/news/2026/07/24/kommersant-foreign-messaging-app-audience-in-russia-grew-26-telegram-remains-among-leaders-despite-being-blocked">Mediascope</a> for Russia, <a href="https://www.lycorp.co.jp/en/company/global/">LY Corp</a> for LINE, <a href="https://news.tuoitre.vn/vietnams-80-million-user-messaging-giant-zalo-puts-spotlight-on-parent-vngs-business-103251229150347905.htm">VNG</a> for Zalo; global monthly users come from <a href="https://www.tencent.com/products/weixin-wechat/">Tencent</a>, Meta and <a href="https://sinch.com/blog/most-popular-messaging-apps-by-country/">Sinch</a>. The other 144 territories, marked with a yellow triangle, are estimates built from known regional patterns, as are the global figures for iMessage, Viber, Discord and Signal, which publish no recent user counts: read them as orders of magnitude. Last updated January 2027.</p>
+<p>Each country is coloured by the messaging app people choose to install; built-in SMS, Android RCS (the modern SMS inside Android's Messages app, its answer to iMessage) and iMessage win only where they beat every installed app by 15 points or more, as in the USA and France. Percentages are the share of active phone users reachable on each app, and since people run two or three apps at once they never add up to 100; when several countries are selected, each app's share is averaged and weighted by population. Figures for 33 territories come from published data: <a href="https://www.infobip.com/blog/most-popular-messaging-apps-by-country">Infobip</a> (May 2026, 31 countries), <a href="https://www.meltwater.com/en/blog/social-media-statistics-china">DataReportal</a> for China and Thailand, <a href="https://meduza.io/en/news/2026/07/24/kommersant-foreign-messaging-app-audience-in-russia-grew-26-telegram-remains-among-leaders-despite-being-blocked">Mediascope</a> for Russia, <a href="https://www.lycorp.co.jp/en/company/global/">LY Corp</a> for LINE, <a href="https://news.tuoitre.vn/vietnams-80-million-user-messaging-giant-zalo-puts-spotlight-on-parent-vngs-business-103251229150347905.htm">VNG</a> for Zalo; global monthly users come from <a href="https://www.tencent.com/products/weixin-wechat/">Tencent</a>, Meta and <a href="https://sinch.com/blog/most-popular-messaging-apps-by-country/">Sinch</a>. The other 144 territories, marked with a yellow triangle, are estimates built from known regional patterns, as are the global figures for iMessage, Viber, Discord and Signal, which publish no recent user counts: read them as orders of magnitude. With SHOW: % + POP on, the number of people next to each percentage is that share applied to the total population (UN estimates), so it slightly overstates real users, since children and people without a phone are counted too. Last updated January 2027.</p>
 <h2>Frequently asked questions</h2>
 <details><summary>What is the most used messaging app in the world?</summary><p>WhatsApp, with about 3 billion monthly users. It is the leading messaging app in around 120 of the 177 territories on this map. WeChat follows with about 1.41 billion users, then Facebook Messenger and Telegram with roughly 1 billion each.</p></details>
 <details><summary>Which messaging app do Americans use the most?</summary><p>Mostly the texting built into their phones: Android&#x27;s RCS messaging reaches about 80% of US phone users and Apple&#x27;s iMessage about 50%. Among installed apps, Instagram direct messages reach about 55%, Facebook Messenger 45% and WhatsApp about 30%.</p></details>
@@ -291,19 +297,23 @@ let D={},svg,g,proj,zoom,path;
 
 function bars(list,max,fmt){return list.map(([n,v,e])=>`<div class="row"><span class="n">${e?TRI:''}${esc(n)}</span><div class="bar"><i style="width:${Math.max(2,v/max*100)}%;background:${APPC[n]||'#6b7785'}"></i></div><span class="v">${fmt(v)}</span></div>`).join('')}
 const fmtM=v=>v>=1000?(v/1000).toFixed(v%1000?2:0)+' bn':v+' m';
+let U=0;const WORLD=8200,ULAB=['SHOW: %','','SHOW: % + POP'];
+const fmtP=m=>m>=1000?(m/1000).toFixed(2)+' bn':m>=10?Math.round(m)+' m':m>=1?m.toFixed(1)+' m':Math.max(1,Math.round(m*1000))+' k';
+const valF=(pct,pop)=>{const p=Math.round(pct)+'%',n='≈ '+fmtP(pop*pct/100);return U===0?p:U===1?n:p+' · '+n};
+const worldF=v=>{const p=Math.round(v/WORLD*100)+'%',n=fmtM(v);return U===0?p:U===1?n:p+' · '+n};
 
 function panel(){
   const ids=[...sel];
   $('clear').hidden=!ids.length;
   $('chips').innerHTML=selLabel?`<span class="chip" data-id="" role="button" tabindex="0">${esc(selLabel)} · ${ids.length}<b aria-label="Remove">×</b></span>`:ids.map(id=>`<span class="chip" data-id="${esc(id)}" role="button" tabindex="0">${D[id].e?TRI:''}${esc(D[id].it)}<b aria-label="Remove">×</b></span>`).join('');
   if(!ids.length){
-    $('rank').innerHTML=bars(GLOBAL,3000,fmtM);
+    $('rank').innerHTML=bars(GLOBAL,3000,worldF);$('pop').textContent=U?'WORLD POPULATION ≈ 8.2 BN':'';
     $('pnote').innerHTML='';
   }else{
     const tot=ids.reduce((s,id)=>s+D[id].p,0),acc={};
     ids.forEach(id=>D[id].a.forEach(([a,v])=>{acc[a]=(acc[a]||0)+D[id].p*v}));
     const list=Object.entries(acc).map(([a,s])=>[a,s/tot,0]).sort((x,y)=>y[1]-x[1]).slice(0,8);
-    $('rank').innerHTML=bars(list,100,v=>Math.round(v)+'%');
+    $('rank').innerHTML=bars(list,100,v=>valF(v,tot));$('pop').textContent=U?'POPULATION ≈ '+fmtP(tot).toUpperCase():'';
     const est=ids.filter(id=>D[id].e).map(id=>D[id].it);
     const notes=ids.filter(id=>D[id].n).map(id=>`<div><b style="color:var(--ink);font-weight:500">${esc(D[id].it)}</b>: ${esc(D[id].n)}</div>`).join('');
     $('pnote').innerHTML=notes?`<div class="note">${notes}</div>`:'';
@@ -322,6 +332,7 @@ function regionsUI(){$('regions').innerHTML=REG.map(r=>`<button class="rg" data-
 $('regions').addEventListener('click',e=>{const b=e.target.closest('.rg');if(b)pickRegion(b.dataset.r,e.shiftKey||e.metaKey||e.ctrlKey)});
 function pick(id,add){if(!D[id])return;selLabel=null;if(add||multi){sel.has(id)?sel.delete(id):sel.add(id)}else if(sel.size===1&&sel.has(id)){sel.clear()}else{sel.clear();sel.add(id)}panel();openP('r')}
 function toggle(id){if(!D[id])return;if(selLabel){sel.clear();selLabel=null;panel();return}sel.has(id)?sel.delete(id):sel.add(id);panel()}
+$('units').onclick=()=>{U=U?0:2;$('units').setAttribute('aria-pressed',U>0);$('ulab').textContent=ULAB[U];$('pr').classList.toggle('u2',U===2);panel()};
 $('multi').onclick=()=>{multi=!multi;$('multi').setAttribute('aria-pressed',multi)};
 $('clear').onclick=()=>{sel.clear();selLabel=null;panel()};
 const chipAct=c=>{if(!c.dataset.id){sel.clear();selLabel=null;panel()}else toggle(c.dataset.id)};
@@ -339,7 +350,7 @@ $('legend').innerHTML=Object.entries(COL).map(([k,c])=>`<div class="lg"><span cl
 
 const tip=$('tip');
 function showTip(e,id){const d=D[id];if(!d)return;
-  tip.innerHTML=`<div class="tn">${d.e?TRI:''}${esc(d.it)}</div><div class="tk">TOP APP · ${esc(d.t).toUpperCase()}${d.e?' · ESTIMATE':''}</div>`+bars(d.a.slice(0,5).map(([a,v])=>[a,v,0]),100,v=>v+'%');
+  tip.classList.toggle('u2',U===2);tip.innerHTML=`<div class="tn">${d.e?TRI:''}${esc(d.it)}${U?`<span style="margin-left:auto;font:11px var(--mono);color:var(--sub)">POP ${esc(fmtP(d.p).toUpperCase())}</span>`:''}</div><div class="tk">TOP APP · ${esc(d.t).toUpperCase()}${d.e?' · ESTIMATE':''}</div>`+bars(d.a.slice(0,5).map(([a,v])=>[a,v,0]),100,v=>valF(v,d.p));
   const x=Math.min(e.clientX+18,innerWidth-252),y=Math.min(e.clientY+18,innerHeight-tip.offsetHeight-8);
   tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1}
 const hideTip=()=>tip.style.opacity=0;
@@ -396,12 +407,13 @@ function gz(f){gs=Math.max(.5,Math.min(6,gs*f));project();render()}
 
 function ranking(){
   const ids=[...sel];
-  if(!ids.length)return{title:'ENTIRE WORLD',sub:'MONTHLY ACTIVE USERS',list:GLOBAL.slice(0,8),max:3000,fmt:fmtM};
+  if(!ids.length)return{title:'ENTIRE WORLD',sub:U===0?'SHARE OF WORLD POPULATION':'MONTHLY ACTIVE USERS',list:GLOBAL.slice(0,8),max:3000,fmt:worldF};
   const tot=ids.reduce((s,id)=>s+D[id].p,0),acc={};
   ids.forEach(id=>D[id].a.forEach(([a,v])=>{acc[a]=(acc[a]||0)+D[id].p*v}));
   const list=Object.entries(acc).map(([a,s])=>[a,s/tot,0]).sort((x,y)=>y[1]-x[1]).slice(0,8);
   const title=selLabel?selLabel.toUpperCase():ids.length===1?D[ids[0]].it.toUpperCase():ids.length<=3?ids.map(i=>D[i].it.toUpperCase()).join(' · '):ids.length+' COUNTRIES';
-  return{title,sub:ids.length===1?'SHARE OF ACTIVE PHONE USERS':'POPULATION-WEIGHTED SHARE',list,max:100,fmt:v=>Math.round(v)+'%'};
+  const ps=' · POP ≈ '+fmtP(tot).toUpperCase();
+  return{title,sub:(U===1?'ESTIMATED USERS':ids.length===1?'SHARE OF PHONE USERS':'POPULATION-WEIGHTED SHARE')+(U?ps:''),list,max:100,fmt:v=>valF(v,tot)};
 }
 const LAY={land:[1920,1080],sq:[1080,1080],story:[1080,1920],og:[1200,630]};
 async function renderExport(lay,opt={}){
@@ -468,11 +480,11 @@ async function renderExport(lay,opt={}){
   else{px=w*.1;py=h*.67;pw=w*.8;rows=Math.min(rows,8)}
   const rk=lay==='og'?1:k*(tall?1.35:square?1.1:1);
   c.textAlign='left';c.fillStyle='#4fd1ff';c.beginPath();c.arc(px+4*rk,py-5*rk,4*rk,0,7);c.fill();
-  c.font=`500 ${12*rk}px "JetBrains Mono", monospace`;c.fillStyle='#7d8b99';c.fillText('INTEL · '+R.sub,px+16*rk,py);
+  {let fs=12*rk;c.font=`500 ${fs}px "JetBrains Mono", monospace`;while(c.measureText('INTEL · '+R.sub).width>pw-16*rk&&fs>8*rk){fs-=.5;c.font=`500 ${fs}px "JetBrains Mono", monospace`}c.fillStyle='#7d8b99';c.fillText('INTEL · '+R.sub,px+16*rk,py)}
   c.font=`600 ${(square?26:30)*rk}px Inter, sans-serif`;c.fillStyle='#ffffff';
   let tt=R.title,fs=(square?26:30)*rk;while(c.measureText(tt).width>pw&&fs>14*rk){fs-=1;c.font=`600 ${fs}px Inter, sans-serif`}if(c.measureText(tt).width>pw&&sel.size>1&&!opt.world&&!selLabel)tt=sel.size+' COUNTRIES';while(c.measureText(tt).width>pw&&tt.length>4)tt=tt.slice(0,-2);if(tt!==R.title)tt=tt.slice(0,-1)+'…';
   c.fillText(tt,px,py+40*rk);
-  const lh=(square?30:34)*rk,by=py+78*rk,lw=pw*.34,vw=pw*.2,bw=pw-lw-vw-12*rk;
+  const lh=(square?30:34)*rk,by=py+78*rk,lw=pw*.34,vw=pw*(U===2?.38:.2),bw=pw-lw-vw-12*rk;
   R.list.slice(0,rows).forEach(([n,v,e],i)=>{const y=by+i*lh;
     c.font=`500 ${15*rk}px Inter, sans-serif`;c.fillStyle='#e6edf3';c.textAlign='left';let tx=px;
     if(e){const t=11*rk;c.fillStyle='#f2b705';c.beginPath();c.moveTo(px+t/2,y-t);c.lineTo(px+t,y);c.lineTo(px,y);c.closePath();c.fill();c.fillStyle='#3a2a00';c.fillRect(px+t/2-.7*rk,y-t*.62,1.4*rk,t*.34);c.fillRect(px+t/2-.7*rk,y-t*.2,1.4*rk,1.4*rk);tx=px+t+7*rk;c.fillStyle='#e6edf3'}
